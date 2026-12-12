@@ -26,7 +26,7 @@ class TableEntry {
 
 template <typename V>
 bool operator==(const TableEntry<V> &te1, const TableEntry<V> &te2){
-    return te1.key = te2.key;
+    return te1.key == te2.key;
 }
 
 template <typename V>
