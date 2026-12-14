@@ -94,6 +94,14 @@ class BSTree {
             }
         }
 
+        void delete_cascade(BSNode<T>* n) {
+            if (n != nullptr) {
+                delete_cascade(n->left);
+                delete_cascade(n->right);
+                delete n;
+            }
+        }
+
     public:    
         // * Constructor y consulta de tamaño
         BSTree() : root(nullptr), nelem(0) {}
@@ -125,6 +133,10 @@ class BSTree {
         // * Lanzadera publica  actualiza root por si borramos la raiz
         void remove (T e){
             root = remove (root, e);
+        }
+
+        ~BSTree() {
+            delete_cascade(root);
         }
 };
 
