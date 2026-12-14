@@ -22,7 +22,12 @@ class TableEntry {
         friend bool operator!=(const TableEntry<W> &te1, const TableEntry<W> &te2);
         template <typename W>
         friend std::ostream& operator<<(std::ostream &out, const TableEntry<W> &te);       
-};
+        template <typename W>
+        friend bool operator<(const TableEntry<W> &te1, const TableEntry<W> &te2);
+        template <typename W>
+        friend bool operator>(const TableEntry<W> &te1, const TableEntry<W> &te2);
+    };
+
 
 template <typename V>
 bool operator==(const TableEntry<V> &te1, const TableEntry<V> &te2){
@@ -39,4 +44,15 @@ std::ostream& operator<<(std::ostream &out, const TableEntry<V> &te){
     out << "clave:" << te.key << "->" << "valor:" << te.value ;
     return out;
 }
+
+template <typename V>
+bool operator<(const TableEntry<V> &te1, const TableEntry<V> &te2) {
+    return te1.key < te2.key;
+}
+
+template <typename V>
+bool operator>(const TableEntry<V> &te1, const TableEntry<V> &te2) {
+    return te1.key > te2.key;
+}
+
 #endif
