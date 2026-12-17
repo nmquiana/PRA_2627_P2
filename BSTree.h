@@ -102,6 +102,15 @@ class BSTree {
             }
         }
 
+	/*Metodo recursivo contar hojas
+	int num_leaves(BSNode<T>* n)const {
+	    if (n == nulptr) return 0;
+	    if(n->left == nullptr && n->right == nulptr) {
+		return -1;
+	    }
+	return num_leaves(n->left) + num_leaves(n->right);
+	}*/
+
     public:    
         // * Constructor y consulta de tamaño
         BSTree() : root(nullptr), nelem(0) {}
@@ -122,8 +131,7 @@ class BSTree {
         
         // * Actualiza el root por si el arbol = nullptr y es el primer nodo
         void insert (T e){
-            root = insert(root, e);
-        }
+            root = insert(root, e);        }
 
         friend std::ostream& operator << (std::ostream &out, const BSTree<T> &bst){
             bst.print_inorder(out, bst.root);
@@ -138,6 +146,10 @@ class BSTree {
         ~BSTree() {
             delete_cascade(root);
         }
+
+	/*int num_leaves() const{
+	    return num_leaves(root);
+	}*/
 };
 
 #endif
